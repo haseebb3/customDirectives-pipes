@@ -1,0 +1,52 @@
+<div class="card h-100">
+  
+  <!-- Card Header: Image, Brand & Discount Badge -->
+  <div class="card-header position-relative p-0">
+    <img [src]="product.images[0]" [alt]="product.name" class="card-img-top" style="height: 200px; object-fit: cover;">
+  </div>
+
+  <!-- Card Body: Title, Brand, Description, Variants & Rating -->
+  <div class="card-body">
+    <small class="text-muted text-uppercase">{{ product.brand }} • {{ product.sub_category }}</small>
+    <p class="badge badge-warning ml-5">{{product.category}}</p>
+    <h5 class="card-title mt-1">{{ product.name }}</h5>
+    
+    <p class="card-text text-secondary small">
+      {{ product.description }}
+    </p>
+
+    <!-- Rating & Reviews -->
+    <div class="mb-2">
+      <span class="badge bg-success">{{ product.rating }} ★</span>
+      <small class="text-muted ms-1">({{ product.reviews_count }} reviews)</small>
+    </div>
+
+    <!-- Available Weights (Sizes) -->
+    <div class="mt-2">
+      <small class="fw-bold me-2">Weights:</small>
+      <span *ngFor="let size of product.sizes" class="badge border text-dark me-1">
+        {{ size }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Card Footer: Pricing, Stock & Action Button -->
+  <div class="card-footer d-flex justify-content-between align-items-center bg-white">
+    <div>
+      <span class="fw-bold fs-5 text-dark">
+        {{ product.price | currency : 'INR' : 'symbol' : '1.0-0' }}
+      </span>
+      <small class="text-muted text-decoration-line-through ms-1">
+        {{ product.original_price | currency : 'INR' : 'symbol' : '1.0-0' }}
+      </small>
+      <div class="small" [class.text-success]="product.is_available" [class.text-danger]="!product.is_available">
+        {{ product.is_available ? 'In Stock (' + product.stock + ')' : 'Out of Stock' }}
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-sm" [disabled]="!product.is_available">
+      Add to Cart
+    </button>
+  </div>
+
+</div>

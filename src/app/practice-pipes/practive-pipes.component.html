@@ -1,0 +1,52 @@
+
+
+<h1 class="bg-info text-white text-center p-3">Pipes</h1>
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h1>{{student.name | uppercase}}</h1>
+                    <h1>{{student.name | titlecase}}</h1>
+                </div>
+                <div class="card-body">
+                    <p>
+                        {{student.summary | titlecase}}
+                    </p>
+                    <p>
+                        {{student.summary | uppercase}}
+                    </p>
+                    <h2>
+                       Custom truncate pipe : {{student.summary | truncate :  10}}
+                    </h2>
+                    <h2>
+                       Custom truncate pipe : {{student.summary | truncate :  25}}
+                    </h2>
+                    <p>
+                        createdAt : {{student.createdAt | date}}
+                    </p>
+                    <p>
+                        createdAt : {{student.createdAt | date : 'medium'}}
+                    </p>
+                    <p>
+                        createdAt : {{student.createdAt | date : 'long'}}
+                    </p>
+                    <p>
+                        createdAt : {{student.createdAt | date : 'fullDate'}}
+                    </p>
+                    <p>
+                        createdAt : {{student.createdAt | date : 'dd/MM/YYYY'}}
+                    </p>
+                    <p>
+                        Fees paid : {{student.feesPaid | currency : 'INR' : 'symbol' : '4.1-4'}} <br>
+                        Fees paid : {{student.feesPaid | currency : 'EUR'}} <br>
+                        Fees paid : {{student.feesPaid | currency}}
+                    </p>
+                    <p>
+                        Percentage : {{student.percentage | percent : '1.2-2'}}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
