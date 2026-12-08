@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-td-form',
@@ -6,14 +7,17 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./td-form.component.scss']
 })
 export class TDFormComponent implements OnInit {
-
+  @ViewChild('loginForm') loginForm !: NgForm
   constructor() { }
 
   ngOnInit(): void {
   }
 
   onSubmit(){
-    
+    if (this.loginForm.invalid) {
+    return;
+  }
+  this.loginForm.resetForm();
   }
 
 }
