@@ -18,7 +18,7 @@ export class ProductDashboardComponent implements OnInit {
     this.getAllProducts()
   }
 
-  getAll !: Iproduct[]
+  getAll : Iproduct[] = []
   getAllProducts() {
     this.getAll = this._product.getProducts();
   }
@@ -36,7 +36,6 @@ export class ProductDashboardComponent implements OnInit {
     this.searchValue = searchValue;
     console.log(this.categoryValue, typeof this.categoryValue);
     
-    console.log(searchValue);
-    
+       
   }
 }

@@ -10,6 +10,8 @@ import { TruncatePipe } from './truncate.pipe';
 import { ProductDashboardComponent } from './components/product-dashboard/product-dashboard.component';
 import { ProductCardComponent } from './components/product-card/product-card.component';
 import { FilterPipe } from './pipes/filter.pipe';
+import { TDFormComponent } from './components/td-form/td-form.component';
+import {FormsModule} from "@angular/forms"
 
 @NgModule({
   declarations: [
@@ -18,13 +20,15 @@ import { FilterPipe } from './pipes/filter.pipe';
     TruncatePipe,
     ProductDashboardComponent,
     ProductCardComponent,
-    FilterPipe
+    FilterPipe,
+    TDFormComponent
   ],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
     MatButtonModule,
-    MatIconModule
+    MatIconModule,
+    FormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

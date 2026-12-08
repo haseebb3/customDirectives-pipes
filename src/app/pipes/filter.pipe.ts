@@ -7,12 +7,12 @@ import { strict } from 'assert';
 })
 export class FilterPipe implements PipeTransform {
 
-  transform(value: Iproduct[], categoryValue : string = "", searchValue : string = "")  : Iproduct[]{
+  transform(value: Iproduct[], categoryValue : string = "", searchValue : string = "")  : Iproduct[] {
     let filteredProducts : Iproduct[]  = value
 
     if(!categoryValue){
       filteredProducts = value.filter(prod => prod.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()));
-    }
+     }
 
    
     if(categoryValue !== ''){
