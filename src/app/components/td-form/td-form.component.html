@@ -1,36 +1,23 @@
 <div class="container mt-5">
   <div class="row">
-    <div class="col-md-6 offset-md-3">
+    <div class="col-md-6">
       <div class="card">
         <div class="card-header bg-primary text-white text-center">
-          <h1>Login</h1>
+          <h1>Sign Up</h1>
         </div>
         <div class="card-body">
-          <form #loginForm="ngForm" (ngSubmit)="onSubmit()">
+          <form #signUp="ngForm" (ngSubmit)="onSubmit()">
             <div class="form-group">
               <label for="name">Username :</label>
-              <input
-                class="form-control rounded-pill"
-                type="text"
-                ngModel
-                #username="ngModel"
-                name="username"
-                required
-                minlength="5"
-                pattern="[a-zA-Z]+"
-              />
+              <input class="form-control rounded-pill" type="text" ngModel #username="ngModel" name="username" required
+                minlength="5" pattern="[a-zA-Z]+" />
 
-              <ng-container
-                *ngIf="
-                  username.invalid && (username.touched || loginForm.submitted)
-                "
-              >
-                <small class="text-danger" *ngIf="username.hasError('required')"
-                  >Username is required!!!</small
-                >
-                <small class="text-danger" *ngIf="username.hasError('minlength')"
-                  >username must contain atleast 5 characters!!! <br
-                /></small>
+              <ng-container *ngIf="
+                  username.invalid && (username.touched || signUp.submitted)
+                ">
+                <small class="text-danger" *ngIf="username.hasError('required')">Username is required!!!</small>
+                <small class="text-danger" *ngIf="username.hasError('minlength')">username must contain atleast 5
+                  characters!!! <br /></small>
                 <small class="text-danger" *ngIf="username.hasError('pattern')">
                   No special characters are allowed
                 </small>
@@ -38,29 +25,67 @@
             </div>
 
             <div class="form-group">
-                <label for="name">Email :</label>
-              <input
-                class="form-control rounded-pill"
-                type="text"
-                ngModel
-                #email="ngModel"
-                name="email"
-                required
-                email
-              />
+              <label for="sname">Email :</label>
+              <input class="form-control rounded-pill" type="text" ngModel #semail="ngModel" name="semail" required
+                email />
 
-              <ng-container *ngIf="email.invalid && (email.touched || loginForm.submitted)">
-                <small class="text-danger" *ngIf="email.hasError('required')">Email is required!!!</small>
-                <small class="text-danger" *ngIf="email.hasError('email')">Invalid email!!!</small>
+              <ng-container *ngIf="semail.invalid && (semail.touched || signUp.submitted)">
+                <small class="text-danger" *ngIf="semail.hasError('required')">Email is required!!!</small>
+                <small class="text-danger" *ngIf="semail.hasError('email')">Invalid email!!!</small>
               </ng-container>
-              
+
             </div>
-            <button [disabled]="loginForm.invalid" color="accent" class="w-100" mat-raised-button>
-              Login
+
+            <div class="form-group">
+              <label for="question">Select Your Security Question</label>
+              <select required class="form-control rounded-pill" ngModel #securityQuestion="ngModel"
+                name="securityQuestion" id="question">
+                <option value="favBook">Which was your favoirite book in primary school?</option>
+                <option value="favTeacher">wat was the name of your favourite teacher in high school?</option>
+                <option value="birthPlace">wat was your place of birth?</option>
+              </select>
+              <small *ngIf="securityQuestion.touched && securityQuestion.hasError('required')"
+                class="text-danger">Select security question</small>
+            </div>
+
+            <div class="formg-roup">
+              <div class="form-group">
+                <label>Get Notified by:</label>&nbsp;
+                <div ngModelGroup="getNotified">
+
+
+                  <input type="checkbox" id="notifyEmail" name="email" ngModel [ngModel]="false">
+                  <label for="notifyEmail">Email</label>&nbsp;
+
+                  <input type="checkbox" id="notifyPhone" name="phone" ngModel [ngModel]="false">
+                  <label for="notifyPhone">Phone</label>&nbsp;
+
+                  <input type="checkbox" id="notifySms" name="sms" ngModel [ngModel]="false">
+                  <label for="notifySms">SMS</label>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Do you want to subscribe?</label>&nbsp; &nbsp;
+
+              <input type="radio" id="yes" ngModel name="subscribe" [value]="true" [ngModel]="true" checked>&nbsp;
+              <label for="yes">Yes </label>&nbsp; &nbsp;
+
+              <input type="radio" name="subscribe" id="no" ngModel [value]="false" [ngModel]="true">&nbsp;
+              <label for="no">No</label>
+            </div>
+            <button color="accent" class="w-100" mat-raised-button>
+              SignUp
             </button>
           </form>
         </div>
       </div>
     </div>
+    <div class="col-md-6">
+      {{signUp.form.value | json}}
+    </div>
   </div>
 </div>
+
+
+<!-- [disabled]="signUp.invalid" -->

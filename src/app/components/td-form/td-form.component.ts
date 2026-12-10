@@ -7,17 +7,20 @@ import { NgForm } from '@angular/forms';
   styleUrls: ['./td-form.component.scss']
 })
 export class TDFormComponent implements OnInit {
-  @ViewChild('loginForm') loginForm !: NgForm
+  @ViewChild('signUp') signUp !: NgForm
   constructor() { }
 
   ngOnInit(): void {
   }
 
   onSubmit(){
-    if (this.loginForm.invalid) {
+    if (this.signUp.invalid) {
+    console.log(this.signUp);
+    
     return;
   }
-  this.loginForm.resetForm();
+  this.signUp.resetForm();
   }
 
 }
+
