@@ -11,7 +11,11 @@ import { ProductDashboardComponent } from './components/product-dashboard/produc
 import { ProductCardComponent } from './components/product-card/product-card.component';
 import { FilterPipe } from './pipes/filter.pipe';
 import { TDFormComponent } from './components/td-form/td-form.component';
-import {FormsModule} from "@angular/forms"
+import {FormsModule} from "@angular/forms";
+import {RouterModule} from '@angular/router';
+import { AppRoutingModule } from './app-routing-module';
+import { NavbarComponent } from './components/navbar/navbar.component';
+import { UsersComponent } from './components/users/users.component';
 
 @NgModule({
   declarations: [
@@ -21,14 +25,18 @@ import {FormsModule} from "@angular/forms"
     ProductDashboardComponent,
     ProductCardComponent,
     FilterPipe,
-    TDFormComponent
+    TDFormComponent,
+    NavbarComponent,
+    UsersComponent
   ],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
     MatButtonModule,
     MatIconModule,
-    FormsModule
+    FormsModule,
+    RouterModule,
+    AppRoutingModule
   ],
   providers: [],
   bootstrap: [AppComponent]
