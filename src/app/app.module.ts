@@ -12,10 +12,15 @@ import { ProductCardComponent } from './components/product-card/product-card.com
 import { FilterPipe } from './pipes/filter.pipe';
 import { TDFormComponent } from './components/td-form/td-form.component';
 import {FormsModule} from "@angular/forms";
+import {ReactiveFormsModule} from '@angular/forms';
 import {RouterModule} from '@angular/router';
 import { AppRoutingModule } from './app-routing-module';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { UsersComponent } from './components/users/users.component';
+import { ReactiveFormsExampleComponent } from './components/reactive-forms-example/reactive-forms-example.component';
+import { HighlighterDirective } from './directives/highlighter.directive';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 
 @NgModule({
   declarations: [
@@ -27,7 +32,9 @@ import { UsersComponent } from './components/users/users.component';
     FilterPipe,
     TDFormComponent,
     NavbarComponent,
-    UsersComponent
+    UsersComponent,
+    ReactiveFormsExampleComponent,
+    HighlighterDirective
   ],
   imports: [
     BrowserModule,
@@ -35,8 +42,11 @@ import { UsersComponent } from './components/users/users.component';
     MatButtonModule,
     MatIconModule,
     FormsModule,
+    ReactiveFormsModule,
     RouterModule,
-    AppRoutingModule
+    AppRoutingModule,
+    MatFormFieldModule,
+    MatInputModule
   ],
   providers: [],
   bootstrap: [AppComponent]

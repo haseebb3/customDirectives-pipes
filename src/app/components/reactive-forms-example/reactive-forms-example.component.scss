@@ -1,0 +1,33 @@
+﻿.ng-invalid.ng-touched,
+.ng-invalid.ng-dirty{
+    border-color: red;
+}
+
+
+
+.card {
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #f3f8fc, #e4f1f6);
+  box-shadow: 0 12px 32px rgba(24, 72, 99, 0.12);
+}
+
+.card-body {
+  padding: 1.5rem;
+  background: linear-gradient(180deg, #f8fbfd 0%, #edf6fa 100%);
+}
+
+:host {
+  display: block;
+  min-height: 100vh;
+  padding: 1rem 0 2rem;
+  background-color: #112330;
+  background-image:
+    linear-gradient(rgba(7, 17, 25, 0.56), rgba(13, 26, 36, 0.56)),
+    url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=80");
+  background-position: center;
+  background-size: cover;
+}
+
+
