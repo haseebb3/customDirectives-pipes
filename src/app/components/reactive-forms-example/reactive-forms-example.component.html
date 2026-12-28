@@ -49,7 +49,7 @@
                                 *ngIf=" f['employeeId'].dirty && f['employeeId'].hasError('pattern')">Invalid id format
                                 (e.g, E101)</small>
                         </div>
-                        
+
                         <div class="form-group">
                             <label for="gender" class="mr-2">Select your gender : </label>
 
@@ -57,29 +57,34 @@
                                     formControlName="gender" [value]="g" [id]="g">{{g}}</label>
                         </div>
 
-                         <div>
-                            <mat-form-field  class="w-100 mb-1 p-0" appearance="outline" subscriptSizing="dynamic">
+                        <div>
+                            <mat-form-field class="w-100 mb-1 p-0" appearance="outline" subscriptSizing="dynamic">
                                 <mat-label>Enter your password : </mat-label>
                                 <input matInput formControlName="password" [type]="hide? 'password' : 'text' ">
 
-                                <button mat-icon-button matSuffix type="button" *ngIf="password.value" (click)="hide = !hide"
-                                    [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+                                <button mat-icon-button matSuffix type="button" *ngIf="password.value"
+                                    (click)="hide = !hide" [attr.aria-label]="'Hide password'"
+                                    [attr.aria-pressed]="hide">
                                     <mat-icon>{{ hide ? 'visibility_off' : 'visibility' }}</mat-icon>
                                 </button>
 
+                                <mat-error class="text-danger" *ngIf="password.dirty && password.hasError('pattern')">
+                                    Password should contain atleast 6 characters A-z,a-z,0-9, special character (e.g
+                                    Haseeb&&0101)</mat-error>
                                 <mat-error class="text-danger"
-                                    *ngIf="password.dirty && password.hasError('pattern')">
-                                    Password should contain atleast 6 characters A-z,a-z,0-9, special character (e.g Haseeb&&0101)</mat-error>
-                                <mat-error class="text-danger"
-                                    *ngIf="password.touched && password.hasError('required')">Password is required</mat-error>
+                                    *ngIf="password.touched && password.hasError('required')">Password is
+                                    required</mat-error>
                             </mat-form-field>
                         </div>
 
                         <div>
                             <mat-form-field appearance="outline" class="w-100 mb-0 p-0">
                                 <mat-label>Confirm Password : </mat-label>
-                                <input matInput formControlName="confirmPassword" type="text">
-                                <mat-error *ngIf="signUpForm.hasError('passwordMismatch') && confirmPassword.touched">Passwords do not match.</mat-error>
+                                <input matInput formControlName="confirmPassword" type="text"
+                                    [errorStateMatcher]="confirmPasswordErrorStateMatcher">
+                                <mat-error
+                                    *ngIf="signUpForm.hasError('passwordMismatch') && confirmPassword.touched">Passwords
+                                    do not match.</mat-error>
                             </mat-form-field>
                         </div>
 
@@ -140,26 +145,35 @@
                             style="height: 15px;width: 25px; margin-right: 3px;"><label for="sameAsCurr">Same as
                             Current?</label>
 
+
+
+
+
                         <h1 class="text-primary mt-3">Skills : </h1>
 
                         <div formArrayName="skills">
                             <div *ngFor="let skill of getSkill.controls; index as i" class="row">
+
+
+
                                 <div class="col-md-9">
                                     <input type="text" class="form-control mb-2" [formControlName]="i">
                                 </div>
+
                                 <div class="col-md-3" *ngIf="i > 0">
-                                    <button
-                                    type="button"
-                                     class="btn w-100 bg-danger text-white"
+                                    <button type="button" class="btn w-100 bg-danger text-white"
                                         (click)="removeSkill(i)">Remove</button>
                                 </div>
                             </div>
+
+
                         </div>
+
                         <div>
-                            <button
-                            type="button"
-                             class="btn btn-primary w-50 mb-3" (click)="addSkill()" [disabled]="getSkill.invalid"
-                                *ngIf="getSkill.length < 5; else skillsLimit">add Skill</button>
+                            <button type="button" class="btn btn-primary w-50 mb-3" (click)="addSkill()"
+                                [disabled]="getSkill.invalid" *ngIf="getSkill.length < 5; else skillsLimit">add
+                                Skill
+                            </button>
 
                             <ng-template #skillsLimit>
                                 <p class="text-danger">You can add upto 5 skills only...</p>
@@ -206,20 +220,17 @@
 
                                     <div class="col-md-2" *ngIf="i > 0">
                                         <label>&nbsp; &nbsp;&nbsp;</label>
-                                        <button
-                                        type="button"
-                                         class="btn btn-danger" (click)="removeDependet(i)">Remove</button>
+                                        <button type="button" class="btn btn-danger"
+                                            (click)="removeDependet(i)">Remove</button>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <button
-                        type="button"
-                         class="btn btn-primary w-50 mb-3" [disabled]="getDependents.invalid"
+                        <button type="button" class="btn btn-primary w-50 mb-3" [disabled]="getDependents.invalid"
                             (click)="getAndAddDependent()">Add Dependent</button>
 
-                               <button class="w-100" mat-raised-button color="accent">SignUp</button>
+                        <button class="w-100" mat-raised-button color="accent">SignUp</button>
                     </form>
                 </div>
             </div>
@@ -228,4 +239,3 @@
 </div>
 
 <br><br>
-

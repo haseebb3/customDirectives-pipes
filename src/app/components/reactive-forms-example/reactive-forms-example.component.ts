@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormArray, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
+import { ErrorStateMatcher } from '@angular/material/core';
 import { REGEX_PATTERNS } from 'src/app/validations/regex';
 
 @Component({
@@ -10,6 +11,13 @@ import { REGEX_PATTERNS } from 'src/app/validations/regex';
 export class ReactiveFormsExampleComponent implements OnInit {
   signUpForm!: FormGroup;
   hide = true;
+  confirmPasswordErrorStateMatcher: ErrorStateMatcher = {
+    isErrorState: (control) => !!(
+      control &&
+      (control.invalid || this.signUpForm?.hasError('passwordMismatch')) &&
+      (control.touched || control.dirty)
+    )
+  };
 
   genderArr: string[] = ["male", "female", "other"];
   countries: string[] = ["India", "Dubai", "Bangkok", "Austrelia", "USA", "UK"]
@@ -122,6 +130,8 @@ export class ReactiveFormsExampleComponent implements OnInit {
   removeSkill(index: number) {
     this.getSkill.removeAt(index);
   }
+
+  
 
   get getDependents() {
     return this.signUpForm.get('dependents') as FormArray;
